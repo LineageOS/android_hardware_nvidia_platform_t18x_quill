@@ -1,0 +1,72 @@
+/*
+ * arch/arm64/boot/dts/tegra186-baracus.dts
+ *
+ * Copyright (c) 2024 The LineageOS Project
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; version 2 of the License.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+ * more details.
+ *
+ */
+
+#include "tegra186-quill-hdmi-primary-p3310-1000-c03-00.dts"
+
+/ {
+	nvidia,dtsfilename = __FILE__;
+
+	chosen {
+		fastboot-instructions = "Press power to select, volume up/down for selection move\n";
+		nvidia,fastboot_without_usb;
+	};
+
+	firmware {
+		android {
+			hardware = "baracus";
+		};
+	};
+
+	/*hazelred {
+		compatible = "rapt,powerseq";
+		reset-gpios = <&gpio TEGRA_GPIO(X, 1) GPIO_ACTIVE_LOW>;
+		status = "okay";
+		v12-gpios = <&gpio TEGRA_GPIO(V, 6) GPIO_ACTIVE_HIGH>;
+		vbus-gpios = <&gpio TEGRA_GPIO(X, 0) GPIO_ACTIVE_HIGH>;
+	};*/
+
+	/*i2c@7000c000 {
+		pn544.0-0028@28 {
+			reg = <0x28>;
+			compatible = "nxp,pn544";
+			enable-gpios = <&gpio TEGRA_GPIO(I, 0) GPIO_ACTIVE_HIGH>;
+			firmware-gpios = <&gpio TEGRA_GPIO(K, 5) GPIO_ACTIVE_HIGH>;
+			interrupt-gpios = <&gpio TEGRA_GPIO(I, 1) GPIO_ACTIVE_HIGH>;
+		};
+	};*/
+
+	/*pwm-leds {
+		compatible = "pwm-leds";
+		status = "okay";
+
+		front-led {
+			label = "mrt:white:front";
+			max-brightness = <255>;
+			pwms = <&tegra_pwm 3 1000000>;
+		};
+	};*/
+
+	fixed-regulators {
+		regulator@3 {
+			/delete-property/ gpio;
+			/delete-property/ enable-active-high;
+		};
+	};
+
+	pwm-fan {
+		status = "disabled";
+	};
+};

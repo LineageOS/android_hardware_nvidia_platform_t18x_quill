@@ -9,6 +9,7 @@ ifneq ($(filter y,$(CONFIG_ARCH_TEGRA_18x_SOC) $(CONFIG_ARCH_TEGRA_186_SOC)),)
 BUILD_18x_ENABLE=y
 endif
 
+dtb-$(BUILD_18x_ENABLE) += tegra186-baracus.dtb
 dtb-$(BUILD_18x_ENABLE) += tegra186-quill-p3310-1000-a00-00-base.dtb
 dtb-$(BUILD_18x_ENABLE) += tegra186-quill-p3310-1000-a00-00-ape-cam.dtb
 dtb-$(BUILD_18x_ENABLE) += tegra186-quill-p3310-1000-a00-00-edp.dtb
